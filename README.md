@@ -4,6 +4,12 @@
 
 Программа для Windows. Проверялась с LDPlayer 9 и LDPlayer 14.
 
+<p align="center">
+  <img src="screenshots/main.png" alt="Главное окно: выход из дома по дорогам OSRM" width="380">
+  &nbsp;
+  <img src="screenshots/settings.png" alt="Окно настроек" width="340">
+</p>
+
 ## Возможности
 
 - **Блуждание вокруг дома.** Циклы из нескольких случайных точек в заданном радиусе. Цикл начинается выходом «⏩ Из дома» и заканчивается возвратом «⏪ Домой» точно в координаты дома. В точках и дома есть паузы.
@@ -37,20 +43,31 @@ python wanderer_gui.py
 
 ## Сборка exe
 
+Команды запускаются из папки репозитория, где лежит `icon.ico`.
+
 PyInstaller:
 
 ```bat
+pip install pyinstaller
 pyinstaller --onefile --noconsole --name Wanderer --icon icon.ico wanderer_gui.py
 ```
 
 Nuitka:
 
 ```bat
+pip install nuitka
 python -m nuitka --onefile --enable-plugin=tk-inter --windows-console-mode=disable ^
   --windows-icon-from-ico=icon.ico --output-filename=Wanderer.exe wanderer_gui.py
 ```
 
-Вместо `--onefile` можно взять `--onedir` (PyInstaller) или `--standalone` (Nuitka): получится папка, зато exe стартует мгновенно. Если `icon.ico` нет, просто уберите параметр со значком.
+Вместо `--onefile` можно взять `--onedir` (PyInstaller) или `--standalone` (Nuitka): получится папка, зато exe стартует мгновенно.
+
+### Значок
+
+- `--icon icon.ico` (PyInstaller) или `--windows-icon-from-ico=icon.ico` (Nuitka) вшивает значок в exe. Он виден в проводнике, а программа сама ставит его в заголовок окна и на панель задач, так что отдельный файл рядом с exe не нужен.
+- При запуске из исходников (`python wanderer_gui.py`) значок берётся из `icon.ico` (или `icon.png`) рядом со скриптом.
+- Если положить `icon.ico` рядом с собранным exe, программа возьмёт значок для окна из файла, а не вшитый.
+- Вместо вшивания можно положить значок внутрь сборки, тогда он берётся из файла внутри неё: `--add-data "icon.ico;."` для PyInstaller или `--include-data-files=icon.ico=icon.ico` для Nuitka.
 
 ## Управление
 
