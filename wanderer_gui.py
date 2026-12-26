@@ -1,4 +1,6 @@
 # -*- coding: utf-8 -*-
+# SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 merzrom — https://github.com/merzrom/LDWanderer
 """
 Wanderer GUI — v69
 Тёмная tkinter-обёртка: блуждание GPS вокруг домашней точки в LDPlayer
